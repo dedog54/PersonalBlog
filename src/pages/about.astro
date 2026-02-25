@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于 - Blog" description="关于我和这个博客">
+  <section class="py-12 md:py-20">
+    <div class="container-narrow">
+      <article class="prose prose-lg dark:prose-dark max-w-none animate-fade-in">
+        <h1>关于我</h1>
+
+        <p>
+          你好！我是一名热爱技术与设计的开发者。在这里，我会分享关于前端开发、用户体验设计、以及生活感悟的文章。
+        </p>
+
+        <h2>技术栈</h2>
+
+        <ul>
+          <li>前端: React, Vue, TypeScript, Tailwind CSS</li>
+          <li>后端: Node.js, Python, Go</li>
+          <li>工具: Git, Docker, Figma</li>
+        </ul>
+
+        <h2>联系方式</h2>
+
+        <ul>
+          <li>GitHub: <a href="https://github.com">@username</a></li>
+          <li>Twitter: <a href="https://twitter.com">@username</a></li>
+          <li>Email: hello@example.com</li>
+        </ul>
+
+        <h2>关于这个博客</h2>
+
+        <p>
+          这个博客使用 <a href="https://astro.build">Astro</a> 构建，
+          使用 <a href="https://tailwindcss.com">Tailwind CSS</a> 进行样式设计，
+          部署在 <a href="https://pages.cloudflare.com">Cloudflare Pages</a> 上。
+        </p>
+
+        <p>
+          设计灵感来自 Apple、Notion 和 Medium，追求极简、留白与高级感。
+        </p>
+
+        <blockquote>
+          <p>Less is more. — Ludwig Mies van der Rohe</p>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

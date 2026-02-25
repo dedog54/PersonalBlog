@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  prev: CollectionEntry<'posts'> | null;
+  next: CollectionEntry<'posts'> | null;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="mt-16 pt-8 border-t border-light-border dark:border-dark-border">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {prev && (
+        <a
+          href={`/posts/${prev.slug}`}
+          class="group p-4 rounded-card border border-light-border dark:border-dark-border hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
+        >
+          <span class="text-sm text-light-muted dark:text-dark-muted">
+            ← 上一篇
+          </span>
+          <p class="mt-1 font-medium group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+            {prev.data.title}
+          </p>
+        </a>
+      )}
+
+      {next && (
+        <a
+          href={`/posts/${next.slug}`}
+          class:list={[
+            'group p-4 rounded-card border border-light-border dark:border-dark-border hover:border-blue-500 dark:hover:border-blue-400 transition-colors text-right',
+            !prev && 'sm:col-start-2',
+          ]}
+        >
+          <span class="text-sm text-light-muted dark:text-dark-muted">
+            下一篇 →
+          </span>
+          <p class="mt-1 font-medium group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+            {next.data.title}
+          </p>
+        </a>
+      )}
+    </div>
+  </nav>
+)}

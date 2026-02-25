@@ -1,0 +1,23 @@
+---
+import PostLayout from '@/layouts/PostLayout.astro';
+import { getCollection } from 'astro:content';
+import { getSortedPosts, getAdjacentPosts } from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await post.render();
+
+const allPosts = await getSortedPosts();
+const { prev, next } = getAdjacentPosts(allPosts, post.slug);
+---
+
+<PostLayout post={post} prev={prev} next={next} headings={headings}>
+  <Content />
+</PostLayout>

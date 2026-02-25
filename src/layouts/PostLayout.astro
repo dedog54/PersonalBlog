@@ -1,0 +1,80 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TOC from '@/components/TOC.astro';
+import PostNav from '@/components/PostNav.astro';
+import { formatDate, calculateReadingTime } from '@/utils/readingTime';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  prev: CollectionEntry<'posts'> | null;
+  next: CollectionEntry<'posts'> | null;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, prev, next, headings } = Astro.props;
+const { title, date, summary, tags, cover } = post.data;
+const readingTime = calculateReadingTime(post.body);
+---
+
+<BaseLayout title={title} description={summary} image={cover} type="article">
+  <article class="py-12 md:py-20">
+    <!-- 文章头部 -->
+    <header class="container-narrow mb-12">
+      <div class="space-y-4 animate-fade-in">
+        <!-- 标签 -->
+        <div class="flex flex-wrap gap-2">
+          {tags.map(tag => (
+            <a href={`/tags/${tag}`} class="tag">{tag}</a>
+          ))}
+        </div>
+
+        <!-- 标题 -->
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold font-sans leading-tight">
+          {title}
+        </h1>
+
+        <!-- 元信息 -->
+        <div class="flex items-center gap-4 text-sm text-light-muted dark:text-dark-muted">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span>·</span>
+          <span>{readingTime}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 封面图 -->
+    {cover && (
+      <div class="container-narrow mb-12 animate-fade-in animate-delay-100">
+        <img
+          src={cover}
+          alt={title}
+          class="w-full rounded-card object-cover aspect-[2/1]"
+          loading="eager"
+        />
+      </div>
+    )}
+
+    <!-- 文章内容区域 -->
+    <div class="container-narrow">
+      <div class="lg:grid lg:grid-cols-[1fr_200px] lg:gap-12">
+        <!-- 正文 -->
+        <div class="animate-fade-in animate-delay-200">
+          <div class="prose prose-lg dark:prose-dark max-w-none">
+            <slot />
+          </div>
+
+          <!-- 文章底部导航 -->
+          <PostNav prev={prev} next={next} />
+        </div>
+
+        <!-- 侧边栏 TOC -->
+        {headings.length > 0 && (
+          <aside class="hidden lg:block animate-fade-in animate-delay-300">
+            <TOC headings={headings} />
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

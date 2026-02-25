@@ -1,0 +1,62 @@
+---
+import { formatDate, calculateReadingTime } from '@/utils/readingTime';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { title, date, summary, tags, cover } = post.data;
+const readingTime = calculateReadingTime(post.body);
+---
+
+<article class:list={['card group', featured && 'md:col-span-2']}>
+  <a href={`/posts/${post.slug}`} class="block">
+    {cover && (
+      <div class="overflow-hidden rounded-t-card">
+        <img
+          src={cover}
+          alt={title}
+          class:list={[
+            'w-full object-cover transition-transform duration-500 group-hover:scale-105',
+            featured ? 'aspect-[2/1]' : 'aspect-[3/2]',
+          ]}
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <div class="p-6">
+      <!-- 标签 -->
+      <div class="flex flex-wrap gap-2 mb-3">
+        {tags.slice(0, 3).map(tag => (
+          <span class="text-xs font-medium text-light-muted dark:text-dark-muted">
+            #{tag}
+          </span>
+        ))}
+      </div>
+
+      <!-- 标题 -->
+      <h2 class:list={[
+        'font-bold leading-tight mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors',
+        featured ? 'text-2xl md:text-3xl' : 'text-xl',
+      ]}>
+        {title}
+      </h2>
+
+      <!-- 摘要 -->
+      <p class="text-light-muted dark:text-dark-muted line-clamp-2 mb-4">
+        {summary}
+      </p>
+
+      <!-- 元信息 -->
+      <div class="flex items-center gap-3 text-sm text-light-muted dark:text-dark-muted">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span>·</span>
+        <span>{readingTime}</span>
+      </div>
+    </div>
+  </a>
+</article>
